@@ -8,8 +8,9 @@
 
 ---
 
-##[界面预览]
-!(https://github.com/user-attachments/assets/b32050cf-b65a-4c50-ae50-d6a5e1beeb5e)
+## 界面预览
+
+![界面预览](https://github.com/user-attachments/assets/b32050cf-b65a-4c50-ae50-d6a5e1beeb5e)
 
 ---
 
