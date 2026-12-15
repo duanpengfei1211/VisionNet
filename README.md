@@ -1,93 +1,52 @@
-# PLC
+# 视觉引导系统与 正运动仿真模拟 通信控制项目
 
+## 【项目简介】
 
+本项目主要用于实现 **上位机（C# / VisionPro）** + 四轴模拟器 与 **正运动仿真模拟器** 之间的通信及视觉对位控制。通过视觉系统获取产品的 X/Y/R 偏差，并将补偿数据实时下发给模拟器，引导机械手完成高精度贴合。
 
-## Getting started
+> **免责声明**：本项目为个人技术练习与仿真验证项目，仓库包含的视觉库（如 VisionPro）调用仅供学习参考，请支持正版软件。
 
-To make it easy for you to get started with GitLab, here's a list of recommended next steps.
+---
 
-Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
+## !【界面预览】
 
-## Add your files
+https://github.com/user-attachments/assets/39bf17e5-3a17-4462-8e1e-560f72923e1b
 
-- [ ] [Create](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#create-a-file) or [upload](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#upload-a-file) files
-- [ ] [Add files using the command line](https://docs.gitlab.com/ee/gitlab-basics/add-file.html#add-a-file-using-the-command-line) or push an existing Git repository with the following command:
+---
 
-```
-cd existing_repo
-git remote add origin https://git-tech.luxshare-tech.com/mfg/LXJS/plc.git
-git branch -M master
-git push -uf origin master
-```
+## 【核心功能与流程】
 
-## Integrate with your tools
+1. **视觉对位**：利用 VisionPro 提取产品与物料的 Mark 点、角度及 XY 坐标。
+2. **坐标映射**：完成相机标定（Camera-to-Camera）及旋转中心补偿计算。
+3. **数据通信**：通过 TCP/IP 协议与正运动（ZMotion）仿真模拟器建立连接。
+4. **仿真验证**：将视觉计算出的 X/Y/R 补偿量发送给运动控制卡，在仿真环境中验证贴合轨迹。
 
-- [ ] [Set up project integrations](https://git-tech.luxshare-tech.com/mfg/LXJS/plc/-/settings/integrations)
+## 【技术栈】
 
-## Collaborate with your team
+* **开发语言**：C# (.NET Framework)
+* **视觉平台**：Cognex VisionPro
+* **运动控制**：正运动技术（ZMotion）仿真模拟器
+* **通信协议**：TCP/IP / Socket
+* **UI 框架**：Windows SunnyUI (WinForms)
 
-- [ ] [Invite team members and collaborators](https://docs.gitlab.com/ee/user/project/members/)
-- [ ] [Create a new merge request](https://docs.gitlab.com/ee/user/project/merge_requests/creating_merge_requests.html)
-- [ ] [Automatically close issues from merge requests](https://docs.gitlab.com/ee/user/project/issues/managing_issues.html#closing-issues-automatically)
-- [ ] [Enable merge request approvals](https://docs.gitlab.com/ee/user/project/merge_requests/approvals/)
-- [ ] [Set auto-merge](https://docs.gitlab.com/ee/user/project/merge_requests/merge_when_pipeline_succeeds.html)
+## 【快速开始】
 
-## Test and Deploy
+1. 确保本地已安装 VisionPro 并配置好环境变量。
+2. 打开正运动仿真模拟器（ZDevelop），并启动对应的仿真程序，确认监听端口（如 `127.0.0.1:502`）。
+3. 使用 Visual Studio 打开解决方案 `Vision.sln`，确认项目引用中的 DLL 路径正确。
+4. 编译运行主程序，点击“连接”按钮，确认与仿真模拟器通信正常。
 
-Use the built-in continuous integration in GitLab.
+## 【目录结构说明】
 
-- [ ] [Get started with GitLab CI/CD](https://docs.gitlab.com/ee/ci/quick_start/index.html)
-- [ ] [Analyze your code for known vulnerabilities with Static Application Security Testing (SAST)](https://docs.gitlab.com/ee/user/application_security/sast/)
-- [ ] [Deploy to Kubernetes, Amazon EC2, or Amazon ECS using Auto Deploy](https://docs.gitlab.com/ee/topics/autodevops/requirements.html)
-- [ ] [Use pull-based deployments for improved Kubernetes management](https://docs.gitlab.com/ee/user/clusters/agent/)
-- [ ] [Set up protected environments](https://docs.gitlab.com/ee/ci/environments/protected_environments.html)
+* `/Vision` : 主程序界面及视觉算法逻辑
+* `/Tool` : 基础上位机工具类
+* `/Setting` : 配置文件、标定参数存放路径
+* `/MES` : (可选) 预留的工厂制造执行系统对接模块
 
-***
+## 【通信协议简述】
 
-# Editing this README
+无，由于只是为了仿真验证，通信协议可根据实际需求自定义。
 
-When you're ready to make this README your own, just edit this file and use the handy template below (or feel free to structure it however you want - this is just a starting point!). Thanks to [makeareadme.com](https://www.makeareadme.com/) for this template.
+---
 
-## Suggestions for a good README
-
-Every project is different, so consider which of these sections apply to yours. The sections used in the template are suggestions for most open source projects. Also keep in mind that while a README can be too long and detailed, too long is better than too short. If you think your README is too long, consider utilizing another form of documentation rather than cutting out information.
-
-## Name
-Choose a self-explaining name for your project.
-
-## Description
-Let people know what your project can do specifically. Provide context and add a link to any reference visitors might be unfamiliar with. A list of Features or a Background subsection can also be added here. If there are alternatives to your project, this is a good place to list differentiating factors.
-
-## Badges
-On some READMEs, you may see small images that convey metadata, such as whether or not all the tests are passing for the project. You can use Shields to add some to your README. Many services also have instructions for adding a badge.
-
-## Visuals
-Depending on what you are making, it can be a good idea to include screenshots or even a video (you'll frequently see GIFs rather than actual videos). Tools like ttygif can help, but check out Asciinema for a more sophisticated method.
-
-## Installation
-Within a particular ecosystem, there may be a common way of installing things, such as using Yarn, NuGet, or Homebrew. However, consider the possibility that whoever is reading your README is a novice and would like more guidance. Listing specific steps helps remove ambiguity and gets people to using your project as quickly as possible. If it only runs in a specific context like a particular programming language version or operating system or has dependencies that have to be installed manually, also add a Requirements subsection.
-
-## Usage
-Use examples liberally, and show the expected output if you can. It's helpful to have inline the smallest example of usage that you can demonstrate, while providing links to more sophisticated examples if they are too long to reasonably include in the README.
-
-## Support
-Tell people where they can go to for help. It can be any combination of an issue tracker, a chat room, an email address, etc.
-
-## Roadmap
-If you have ideas for releases in the future, it is a good idea to list them in the README.
-
-## Contributing
-State if you are open to contributions and what your requirements are for accepting them.
-
-For people who want to make changes to your project, it's helpful to have some documentation on how to get started. Perhaps there is a script that they should run or some environment variables that they need to set. Make these steps explicit. These instructions could also be useful to your future self.
-
-You can also document commands to lint the code or run tests. These steps help to ensure high code quality and reduce the likelihood that the changes inadvertently break something. Having instructions for running tests is especially helpful if it requires external setup, such as starting a Selenium server for testing in a browser.
-
-## Authors and acknowledgment
-Show your appreciation to those who have contributed to the project.
-
-## License
-For open source projects, say how it is licensed.
-
-## Project status
-If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
+*Created by duanpengfei1211. 仅供技术交流与学习。*
