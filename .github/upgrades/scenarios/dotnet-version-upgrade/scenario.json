@@ -1,0 +1,15 @@
+{
+  "scenarioId": "dotnet-version-upgrade",
+  "operationId": "ca96b9d6-281b-4f42-aff5-67a80e29bf37",
+  "description": "Upgrade .NET projects to newer .NET versions, including guidance on current release status, support lifecycle (LTS/STS), and recommended upgrade targets.",
+  "startTime": "2026-12-05T09:56:47.7860339Z",
+  "lastUpdateTime": "2026-12-05T10:15:42.9588344Z",
+  "properties": {
+    "UpgradeTargetFramework": "net8.0",
+    "taskStates": {
+      "01-prerequisites": "Completed",
+      "02-sdk-style-conversion": "InProgress"
+    }
+  },
+  "folderPath": ""
+}
