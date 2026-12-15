@@ -10,7 +10,7 @@
 
 ## !【界面预览】
 
-https://github.com/user-attachments/assets/39bf17e5-3a17-4462-8e1e-560f72923e1b
+(https://github.com/user-attachments/assets/b32050cf-b65a-4c50-ae50-d6a5e1beeb5e)
 
 ---
 
